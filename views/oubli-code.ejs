@@ -1,0 +1,14 @@
+<%- include('partials/haut') %>
+<h1>Taper le code</h1>
+<% if (info) { %><p class="message succes" role="status"><%= info %></p><% } %>
+<% if (erreur) { %><p class="message echec" role="alert"><%= erreur %></p><% } %>
+<p>Le code est valable 15 minutes et ne sert qu'une fois.</p>
+<form method="post" action="/mot-de-passe-oublie/code" novalidate>
+  <%- include('partials/champ', { nom: 'email', libelle: 'Email', type: 'email', valeur: email, erreur: erreurs.email, autocomplete: 'email' }) %>
+  <%- include('partials/champ', { nom: 'code', libelle: 'Code de 6 chiffres', valeur: code, erreur: erreurs.code, inputmode: 'numeric', autocomplete: 'one-time-code' }) %>
+  <%- include('partials/champ', { nom: 'nouveau', libelle: 'Nouveau mot de passe', type: 'password', erreur: erreurs.nouveau, aide: 'Au moins 10 caractères, dont au moins un chiffre.', autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { nom: 'confirmation', libelle: 'Nouveau mot de passe, une deuxième fois', type: 'password', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button>Changer mon mot de passe</button>
+</form>
+<p><a href="/mot-de-passe-oublie">Demander un nouveau code</a></p>
+<%- include('partials/bas') %>

@@ -1,0 +1,11 @@
+<%- include('partials/haut') %>
+<h1>Changer mon mot de passe</h1>
+<p>Vos autres appareils seront déconnectés.</p>
+<form method="post" action="/compte/mot-de-passe" novalidate>
+  <%- include('partials/champ', { nom: 'actuel', libelle: 'Mot de passe actuel', type: 'password', erreur: erreurs.actuel, autocomplete: 'current-password' }) %>
+  <%- include('partials/champ', { nom: 'nouveau', libelle: 'Nouveau mot de passe', type: 'password', erreur: erreurs.nouveau, aide: 'Au moins 10 caractères, dont au moins un chiffre.', autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { nom: 'confirmation', libelle: 'Nouveau mot de passe, une deuxième fois', type: 'password', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button>Changer mon mot de passe</button>
+</form>
+<p><a href="/compte">Retour à mon compte</a></p>
+<%- include('partials/bas') %>

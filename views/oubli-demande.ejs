@@ -1,0 +1,9 @@
+<%- include('partials/haut') %>
+<h1>Mot de passe oublié</h1>
+<p>Donnez votre email, puis appelez-nous au 03 84 00 00 00 : nous vous lirons un code de 6 chiffres.</p>
+<form method="post" action="/mot-de-passe-oublie" novalidate>
+  <%- include('partials/champ', { nom: 'email', libelle: 'Email', type: 'email', valeur: email, erreur, autocomplete: 'email' }) %>
+  <button>Demander un code</button>
+</form>
+<p><a href="/mot-de-passe-oublie/code">J'ai déjà un code</a></p>
+<%- include('partials/bas') %>
