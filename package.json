@@ -1,0 +1,30 @@
+{
+  "name": "cyclofix-espace-client",
+  "version": "1.0.0",
+  "description": "Espace client de Cyclo'Fix, étape 1 : les comptes",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "config": "node scripts/creer-config.js",
+    "db:init": "node scripts/creer-base.js",
+    "db:seed": "node scripts/comptes-exemple.js",
+    "start": "node src/serveur.js",
+    "dev": "node --watch src/serveur.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
