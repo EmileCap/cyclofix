@@ -1,0 +1,12 @@
+<%# Un champ de formulaire : nom, libelle, type, valeur, erreur, aide, autocomplete, inputmode %>
+<div class="champ">
+  <label for="<%= nom %>"><%= libelle %></label>
+  <% if (locals.aide) { %><p class="aide" id="<%= nom %>-aide"><%= aide %></p><% } %>
+  <input id="<%= nom %>" name="<%= nom %>" type="<%= locals.type || 'text' %>" required
+    value="<%= locals.valeur || '' %>"
+    <% if (locals.autocomplete) { %>autocomplete="<%= autocomplete %>"<% } %>
+    <% if (locals.inputmode) { %>inputmode="<%= inputmode %>"<% } %>
+    <% if (locals.aide || locals.erreur) { %>aria-describedby="<%= locals.aide ? nom + '-aide' : '' %> <%= locals.erreur ? nom + '-erreur' : '' %>"<% } %>
+    <% if (locals.erreur) { %>aria-invalid="true"<% } %>>
+  <% if (locals.erreur) { %><p class="erreur" id="<%= nom %>-erreur"><%= erreur %></p><% } %>
+</div>

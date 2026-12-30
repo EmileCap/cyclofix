@@ -1,0 +1,30 @@
+/* Style volontairement simple : le graphiste passera après. */
+:root { --bleu: #14507a; --trait: #c9d3da; --fond: #f5f7f8; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.5 system-ui, sans-serif; color: #1d2529; background: var(--fond); }
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between;
+  padding: .75rem 1rem; background: #fff; border-bottom: 1px solid var(--trait); }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+nav form { margin: 0; }
+.marque { font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+a { color: var(--bleu); }
+main { max-width: 32rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; }
+.champ { margin-bottom: 1rem; }
+label { display: block; font-weight: 600; }
+input { width: 100%; padding: .65rem; font: inherit; border: 1px solid #6d7b84; border-radius: 6px; background: #fff; }
+input[aria-invalid] { border: 2px solid #a3201d; }
+.aide { margin: 0 0 .25rem; font-size: .95rem; color: #4a565d; }
+.erreur { margin: .25rem 0 0; color: #a3201d; }
+button, .bouton { display: inline-block; padding: .65rem 1.1rem; font: inherit; font-weight: 600; text-decoration: none;
+  color: #fff; background: var(--bleu); border: 1px solid var(--bleu); border-radius: 6px; cursor: pointer; }
+.secondaire { color: var(--bleu); background: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+:focus-visible { outline: 3px solid #e09f1f; outline-offset: 2px; }
+.message { padding: .75rem 1rem; border: 1px solid; border-radius: 6px; }
+.succes { color: #1c5a2c; background: #eaf5ec; }
+.echec { color: #a3201d; background: #fbeceb; }
+dt { font-weight: 600; }
+dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+footer { padding: 1rem; text-align: center; font-size: .95rem; color: #4a565d; }
+footer a { white-space: nowrap; }

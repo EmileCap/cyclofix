@@ -1,0 +1,10 @@
+<%- include('partials/haut') %>
+<h1>Mon compte</h1>
+<% if (succes) { %><p class="message succes" role="status">Votre mot de passe est changé. Vos autres appareils sont déconnectés.</p><% } %>
+<dl>
+  <dt>Prénom et nom</dt><dd><%= client.prenom %> <%= client.nom %></dd>
+  <dt>Email</dt><dd><%= client.email %></dd>
+  <dt>Client depuis le</dt><dd><%= dateFr(client.creeLe) %></dd>
+</dl>
+<p><a href="/compte/mot-de-passe">Changer mon mot de passe</a></p>
+<%- include('partials/bas') %>

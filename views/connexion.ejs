@@ -1,0 +1,13 @@
+<%- include('partials/haut') %>
+<h1>Se connecter</h1>
+<% if (info) { %><p class="message succes" role="status"><%= info %></p><% } %>
+<% if (erreur) { %><p class="message echec" role="alert"><%= erreur %></p><% } %>
+<form method="post" action="/connexion" novalidate>
+  <input type="hidden" name="suite" value="<%= suite %>">
+  <%- include('partials/champ', { nom: 'email', libelle: 'Email', type: 'email', valeur: email, erreur: null, autocomplete: 'email' }) %>
+  <%- include('partials/champ', { nom: 'motDePasse', libelle: 'Mot de passe', type: 'password', erreur: null, autocomplete: 'current-password' }) %>
+  <button>Se connecter</button>
+</form>
+<p><a href="/mot-de-passe-oublie">Mot de passe oublié</a></p>
+<p>Pas encore de compte ? <a href="/inscription">Créer un compte</a></p>
+<%- include('partials/bas') %>

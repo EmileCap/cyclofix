@@ -1,0 +1,12 @@
+<%- include('partials/haut') %>
+<h1>Créer un compte</h1>
+<form method="post" action="/inscription" novalidate>
+  <%- include('partials/champ', { nom: 'prenom', libelle: 'Prénom', valeur: champs.prenom, erreur: erreurs.prenom, autocomplete: 'given-name' }) %>
+  <%- include('partials/champ', { nom: 'nom', libelle: 'Nom', valeur: champs.nom, erreur: erreurs.nom, autocomplete: 'family-name' }) %>
+  <%- include('partials/champ', { nom: 'email', libelle: 'Email', type: 'email', valeur: champs.email, erreur: erreurs.email, autocomplete: 'email' }) %>
+  <%- include('partials/champ', { nom: 'motDePasse', libelle: 'Mot de passe', type: 'password', erreur: erreurs.motDePasse, aide: 'Au moins 10 caractères, dont au moins un chiffre.', autocomplete: 'new-password' }) %>
+  <%- include('partials/champ', { nom: 'confirmation', libelle: 'Mot de passe, une deuxième fois', type: 'password', erreur: erreurs.confirmation, autocomplete: 'new-password' }) %>
+  <button>Créer mon compte</button>
+</form>
+<p>Déjà un compte ? <a href="/connexion">Se connecter</a></p>
+<%- include('partials/bas') %>

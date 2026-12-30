@@ -1,0 +1,14 @@
+<%- include('partials/haut') %>
+<h1>Bienvenue chez Cyclo'Fix</h1>
+<p>Votre atelier de réparation de vélos, rue de la Savoureuse à Belfort.</p>
+<% if (locals.client) { %>
+  <p>Bonjour <%= client.prenom %>.</p>
+  <p><a class="bouton" href="/compte">Voir mon compte</a></p>
+<% } else { %>
+  <p>Créez votre compte client en une minute, ou connectez-vous.</p>
+  <p class="actions">
+    <a class="bouton" href="/inscription">Créer un compte</a>
+    <a class="bouton secondaire" href="/connexion">Se connecter</a>
+  </p>
+<% } %>
+<%- include('partials/bas') %>
